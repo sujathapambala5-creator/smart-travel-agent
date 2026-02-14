@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TravelMate | AI Travel Planner</title>
+    <link rel="stylesheet" href="/static/style.css">
+    <!-- Google Fonts for Premium Feel -->
+    <link
+        href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600&family=Playfair+Display:wght@600&family=Inter:wght@300;400;600&display=swap"
+        rel="stylesheet">
+</head>
+
+<body>
+    <div class="app-container">
+        <!-- HEADER -->
+        <header>
+            <div class="logo">TravelMate</div>
+            <div class="status-indicator">
+                <span class="dot"></span> Online
+            </div>
+        </header>
+
+        <!-- MAIN LAYOUT using Grid -->
+        <main class="main-content">
+
+            <!-- LEFT: Chat Interface -->
+            <section class="chat-section">
+                <div class="chat-window" id="chat-window">
+                    <!-- Messages go here -->
+                    <div class="message bot-message">
+                        Hello! I am TravelMate, your personal travel architect. Where do you dream of visiting?
+                    </div>
+                </div>
+
+                <div class="input-area">
+                    <input type="text" id="user-input" placeholder="Type your plans here..." autocomplete="off">
+                    <button id="send-btn">
+                        <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor"
+                            stroke-width="2">
+                            <line x1="22" y1="2" x2="11" y2="13"></line>
+                            <polygon points="22 2 15 22 11 13 2 9 22 2"></polygon>
+                        </svg>
+                    </button>
+                </div>
+            </section>
+
+            <!-- RIGHT: Itinerary Preview -->
+            <section class="itinerary-section">
+                <div class="panel-header">
+                    <h2>Trip Itinerary</h2>
+                    <div style="display: flex; gap: 10px;">
+                        <span class="badge">Draft</span>
+                        <button id="download-btn" class="icon-btn" title="Save as PDF">
+                            ⬇️
+                        </button>
+                    </div>
+                </div>
+
+                <div id="itinerary-content" class="itinerary-content empty-state">
+                    <div class="placeholder-text">
+                        <p>Your curated travel plan will appear here as we chat.</p>
+                    </div>
+                </div>
+            </section>
+
+        </main>
+    </div>
+
+    <!-- HTML2PDF Library -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+    <script src="/static/script.js"></script>
+</body>
+
+</html>
